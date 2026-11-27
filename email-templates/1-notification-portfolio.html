@@ -1,0 +1,90 @@
+<!--
+  TEMPLATE EMAILJS n°1 : notification reçue PAR VOUS quand un visiteur écrit.
+  À coller dans EmailJS > Email Templates > votre template > Edit Content > Code Editor.
+  Réglages (onglet Settings) :
+    To Email  : miguelsouop@gmail.com
+    Reply To  : {{from_email}}
+    From Name : {{from_name}}
+    Subject   : [Portfolio] {{subject}}
+  Variables : from_name, from_email, company, subject, message, sent_at
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nouveau message</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F4F2ED;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F2ED;">
+    <tr>
+      <td align="center" style="padding:40px 16px;font-family:Georgia,'Times New Roman',serif;">
+        <table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:580px;background-color:#FFFFFF;border:1px solid #E4E0D6;">
+
+          <!-- Bandeau -->
+          <tr>
+            <td style="padding:26px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td style="font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:bold;letter-spacing:1px;color:#16181D;">MS.</td>
+                  <td align="right" style="font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#8A8578;">{{sent_at}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Titre -->
+          <tr>
+            <td style="padding:44px 40px 8px 40px;font-family:Georgia,'Times New Roman',serif;">
+              <p style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0B2EFF;">Nouveau message</p>
+              <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.2;font-weight:normal;color:#16181D;">{{from_name}} vous a écrit.</h1>
+            </td>
+          </tr>
+
+          <!-- Détails -->
+          <tr>
+            <td style="padding:32px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #16181D;">
+                <tr>
+                  <td width="110" valign="top" style="padding:14px 0;border-bottom:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#8A8578;">Email</td>
+                  <td valign="top" style="padding:14px 0;border-bottom:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#16181D;"><a href="mailto:{{from_email}}" style="color:#16181D;text-decoration:underline;">{{from_email}}</a></td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:14px 0;border-bottom:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#8A8578;">Entreprise</td>
+                  <td valign="top" style="padding:14px 0;border-bottom:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#16181D;">{{company}}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:14px 0;border-bottom:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#8A8578;">Sujet</td>
+                  <td valign="top" style="padding:14px 0;border-bottom:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#16181D;">{{subject}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="padding:32px 40px 8px 40px;font-family:Georgia,'Times New Roman',serif;">
+              <p style="margin:0 0 12px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#8A8578;">Message</p>
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:18px;line-height:1.7;color:#16181D;white-space:pre-wrap;">{{message}}</p>
+            </td>
+          </tr>
+
+          <!-- Action -->
+          <tr>
+            <td style="padding:36px 40px 44px 40px;font-family:Georgia,'Times New Roman',serif;">
+              <a href="mailto:{{from_email}}?subject=Re:%20{{subject}}" style="font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#0B2EFF;text-decoration:none;border-bottom:1px solid #0B2EFF;padding-bottom:2px;">Répondre à {{from_name}} &rarr;</a>
+            </td>
+          </tr>
+
+          <!-- Pied -->
+          <tr>
+            <td style="padding:18px 40px;border-top:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:12px;color:#8A8578;">
+              Envoyé depuis le formulaire de contact du portfolio. Répondre à cet email écrit directement à {{from_email}}.
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

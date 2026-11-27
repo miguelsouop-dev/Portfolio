@@ -1,0 +1,90 @@
+<!--
+  TEMPLATE EMAILJS n°2 : réponse automatique envoyée AU VISITEUR (bilingue FR/EN).
+  À coller dans un 2e template EmailJS. Réglages (onglet Settings) :
+    To Email  : {{from_email}}
+    Reply To  : miguelsouop@gmail.com
+    From Name : Miguel Souop
+    Subject   : {{ar_title}} – Miguel Souop
+  Variables (textes ar_* déjà traduits par l'application selon la langue du site) :
+    ar_title, ar_subtitle, ar_greeting, ar_intro, ar_next, ar_signature, ar_recap,
+    from_name, company, subject, message
+  Puis copier l'ID du template dans .env > EMAILJS_AUTOREPLY_TEMPLATE_ID
+-->
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ar_title}}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#F4F2ED;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F4F2ED;">
+    <tr>
+      <td align="center" style="padding:40px 16px;font-family:Georgia,'Times New Roman',serif;">
+        <table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:580px;background-color:#FFFFFF;border:1px solid #E4E0D6;">
+
+          <!-- Bandeau -->
+          <tr>
+            <td style="padding:26px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;font-size:15px;font-weight:bold;letter-spacing:1px;color:#16181D;">MS.</td>
+          </tr>
+
+          <!-- Titre -->
+          <tr>
+            <td style="padding:44px 40px 8px 40px;font-family:Georgia,'Times New Roman',serif;">
+              <p style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#0B2EFF;">{{ar_subtitle}}</p>
+              <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;line-height:1.2;font-weight:normal;color:#16181D;">{{ar_title}}.</h1>
+            </td>
+          </tr>
+
+          <!-- Texte -->
+          <tr>
+            <td style="padding:28px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.75;color:#16181D;">
+              <p style="margin:0 0 18px 0;font-family:Georgia,'Times New Roman',serif;">{{ar_greeting}}</p>
+              <p style="margin:0 0 18px 0;font-family:Georgia,'Times New Roman',serif;">{{ar_intro}}</p>
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;">{{ar_next}}</p>
+            </td>
+          </tr>
+
+          <!-- Récapitulatif -->
+          <tr>
+            <td style="padding:36px 40px 0 40px;font-family:Georgia,'Times New Roman',serif;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #16181D;">
+                <tr>
+                  <td style="padding:16px 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;font-style:italic;color:#8A8578;">{{ar_recap}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:0 0 4px 0;font-family:Georgia,'Times New Roman',serif;font-size:16px;color:#16181D;"><strong>{{subject}}</strong> <span style="color:#8A8578;">· {{company}}</span></td>
+                </tr>
+                <tr>
+                  <td style="padding:8px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.7;color:#4A4A4A;white-space:pre-wrap;">{{message}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Signature -->
+          <tr>
+            <td style="padding:36px 40px 44px 40px;font-family:Georgia,'Times New Roman',serif;">
+              <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:16px;font-style:italic;color:#16181D;">{{ar_signature}},</p>
+              <p style="margin:6px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#16181D;">Miguel Souop</p>
+              <p style="margin:4px 0 0 0;font-family:Georgia,'Times New Roman',serif;font-size:13px;color:#8A8578;">Fullstack Developer · Ethical Hacker · UI/UX Designer</p>
+            </td>
+          </tr>
+
+          <!-- Pied -->
+          <tr>
+            <td style="padding:18px 40px;border-top:1px solid #E4E0D6;font-family:Georgia,'Times New Roman',serif;font-size:12px;color:#8A8578;">
+              <a href="https://github.com/miguelsouop-dev" style="color:#8A8578;text-decoration:underline;">GitHub</a>
+              &nbsp;&middot;&nbsp;
+              <a href="https://www.linkedin.com/in/miguel-souop-7554a139b/" style="color:#8A8578;text-decoration:underline;">LinkedIn</a>
+              &nbsp;&middot;&nbsp;
+              <a href="mailto:miguelsouop@gmail.com" style="color:#8A8578;text-decoration:underline;">miguelsouop@gmail.com</a>
+              &nbsp;&middot;&nbsp; Douala, Cameroun
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

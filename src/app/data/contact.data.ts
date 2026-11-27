@@ -19,6 +19,10 @@ export interface ContactSectionText {
   messageLabel: string;
   submitLabel: string;
   successMessage: string;
+  sendingLabel: string;
+  errorMessage: string;
+  invalidMessage: string;
+  waitMessage: string;
 }
 
 export const CONTACT_INFO = {
@@ -46,7 +50,11 @@ export const CONTACT_SECTION_TEXT: Record<LanguageType, ContactSectionText> = {
     subjectLabel: 'Sujet',
     messageLabel: 'Message',
     submitLabel: 'Envoyer le message',
-    successMessage: 'Votre message a été envoyé avec succès !',
+    successMessage: 'Votre message a été envoyé avec succès ! Vous allez recevoir une confirmation par email.',
+    sendingLabel: 'Envoi en cours…',
+    errorMessage: "Une erreur est survenue lors de l'envoi. Réessayez ou écrivez-moi directement par email.",
+    invalidMessage: 'Merci de renseigner votre nom, un email valide et votre message.',
+    waitMessage: 'Votre message vient d\'être envoyé. Merci de patienter quelques secondes avant un nouvel envoi.',
   },
   en: {
     badge: 'CONTACT',
@@ -65,7 +73,11 @@ export const CONTACT_SECTION_TEXT: Record<LanguageType, ContactSectionText> = {
     subjectLabel: 'Subject',
     messageLabel: 'Message',
     submitLabel: 'Send message',
-    successMessage: 'Your message was sent successfully!',
+    successMessage: 'Your message was sent successfully! You will receive a confirmation email.',
+    sendingLabel: 'Sending…',
+    errorMessage: 'Something went wrong while sending. Please try again or email me directly.',
+    invalidMessage: 'Please enter your name, a valid email and your message.',
+    waitMessage: 'Your message was just sent. Please wait a few seconds before sending another one.',
   },
 };
 
@@ -83,5 +95,30 @@ export const CONTACT_SUBTITLE: Record<LanguageType, Record<RoleType, string>> = 
     'Développeur Fullstack': 'Got a project in mind? An application to build? Feel free to contact me.',
     'Ethical Hacker': 'Got a project in mind? An application to audit? Feel free to contact me.',
     'UI/UX Designer': 'Got a project in mind? An interface to design? Feel free to contact me.',
+  },
+};
+
+/** Textes de l'email de réponse automatique envoyé au visiteur (injectés dans le template EmailJS). */
+export const AUTOREPLY_TEXT: Record<
+  LanguageType,
+  { title: string; subtitle: string; greeting: string; intro: string; next: string; signature: string; recap: string }
+> = {
+  fr: {
+    title: 'Message bien reçu',
+    subtitle: 'Merci de votre confiance',
+    greeting: 'Bonjour',
+    intro: "J'ai bien reçu votre message et je vous en remercie. Je l'étudie avec attention.",
+    next: 'Je vous répondrai personnellement dans les 24 à 48 heures.',
+    signature: 'Cordialement',
+    recap: 'Récapitulatif de votre message',
+  },
+  en: {
+    title: 'Message received',
+    subtitle: 'Thank you for reaching out',
+    greeting: 'Hello',
+    intro: 'I have received your message and appreciate you getting in touch. I am reviewing it carefully.',
+    next: 'I will reply to you personally within 24 to 48 hours.',
+    signature: 'Best regards',
+    recap: 'Summary of your message',
   },
 };

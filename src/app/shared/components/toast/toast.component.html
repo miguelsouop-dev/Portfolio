@@ -1,0 +1,65 @@
+<div
+  class="fixed z-100 top-20 right-4 left-4 sm:left-auto sm:right-6 sm:w-96 flex flex-col gap-3 pointer-events-none"
+  aria-live="polite"
+>
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div
+      role="status"
+      class="toast-enter pointer-events-auto relative overflow-hidden flex items-start gap-3 rounded-xl border bg-surface-elevated px-4 py-3.5 shadow-2xl backdrop-blur-md"
+      [class.border-emerald-500/40]="toast.type === 'success'"
+      [class.border-red-500/40]="toast.type === 'error'"
+      [class.border-amber-500/40]="toast.type === 'warning'"
+    >
+      <!-- Icône -->
+      <span
+        class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
+        [class]="iconBg(toast.type)"
+        aria-hidden="true"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          @switch (toast.type) {
+            @case ('success') {
+              <path d="M5 13l4 4L19 7" />
+            }
+            @case ('error') {
+              <path d="M6 6l12 12M18 6L6 18" />
+            }
+            @default {
+              <path d="M12 8v5M12 17h.01" />
+            }
+          }
+        </svg>
+      </span>
+
+      <!-- Message -->
+      <p class="flex-1 text-sm leading-relaxed text-ink">{{ toast.message }}</p>
+
+      <!-- Fermer -->
+      <button
+        type="button"
+        (click)="toastService.dismiss(toast.id)"
+        aria-label="Fermer"
+        class="shrink-0 text-ink-muted hover:text-ink transition-colors cursor-pointer"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <!-- Barre de progression (durée restante) -->
+      <span
+        class="toast-progress absolute bottom-0 left-0 h-0.5 w-full"
+        [class]="barColor(toast.type)"
+        [style.animation-duration.ms]="toast.duration"
+      ></span>
+    </div>
+  }
+</div>

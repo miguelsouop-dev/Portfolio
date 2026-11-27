@@ -122,7 +122,7 @@
                     {{ text().formTitle }}
                 </h3>
 
-                <form (ngSubmit)="onSubmit()" class="space-y-8">
+                <form #contactForm="ngForm" (ngSubmit)="onSubmit(contactForm)" novalidate class="space-y-8">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <!-- Nom -->
                         <div>
@@ -171,9 +171,17 @@
 
                     <!-- Bouton d'envoi -->
                     <div class="pt-4">
-                        <button type="submit"
-                            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-accent hover:bg-accent/90 transition-all duration-300 cursor-pointer">
-                            <span>{{ text().submitLabel }}</span>
+                        <button type="submit" [disabled]="status() === 'sending'"
+                            class="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider text-white bg-accent hover:bg-accent/90 transition-all duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                            <span>{{ status() === 'sending' ? text().sendingLabel : text().submitLabel }}</span>
+                            @if (status() === 'sending') {
+                            <svg class="animate-spin ml-2 w-4.5 h-4.5" viewBox="0 0 24 24" fill="none"
+                                aria-hidden="true">
+                                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" opacity="0.25" />
+                                <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="3"
+                                    stroke-linecap="round" />
+                            </svg>
+                            } @else {
                             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                                 stroke-linejoin="round"
@@ -181,6 +189,7 @@
                                 <path stroke="none" d="M0 0h24v24H0z" fill="none" />
                                 <path d="M15 10l-4 4l6 6l4 -16l-18 7l4 2l2 6l3 -4" />
                             </svg>
+                            }
                         </button>
                     </div>
                 </form>
