@@ -21,6 +21,14 @@ export class HeaderComponent {
   // Signal pour gérer l'ouverture/fermeture du menu de langue
   isLangMenuOpen = signal<boolean>(false);
 
+  // Menu mobile / tablette
+  isMobileMenuOpen = signal<boolean>(false);
+
+  toggleMobileMenu(event: MouseEvent) {
+    event.stopPropagation();
+    this.isMobileMenuOpen.update((isOpen) => !isOpen);
+  }
+
   get currentLang() {
     return this.langService.currentLang();
   }
@@ -50,6 +58,7 @@ export class HeaderComponent {
   @HostListener('document:click')
   onDocumentClick() {
     this.isLangMenuOpen.set(false);
+    this.isMobileMenuOpen.set(false);
   }
 
   scrollTo(sectionId: string) {

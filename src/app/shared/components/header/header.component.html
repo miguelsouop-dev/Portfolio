@@ -1,34 +1,46 @@
 <header
-    class="fixed top-0 left-0 w-full z-50 bg-canvas/90 backdrop-blur-md border-b border-white/5 px-8 py-4 transition-colors duration-300">
-    <div class="max-w-7xl mx-auto flex items-center justify-between">
+    class="fixed top-0 left-0 w-full z-50 bg-canvas/90 backdrop-blur-md border-b border-white/5 px-4 sm:px-8 py-3 sm:py-4 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
 
         <!-- Initiales (Logo) -->
         <a href="#" class="text-xl font-bold tracking-tight text-white hover:text-accent transition-colors">
             MS
         </a>
 
-        <!-- Navigation principale (Centre) -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+        <!-- Navigation principale (Centre) : desktop uniquement -->
+        <nav class="hidden xl:flex items-center gap-8 text-sm font-medium text-gray-300">
             @for (item of navItems; track item.id) {
             <button (click)="scrollTo(item.id)"
                 class="hover:text-white transition-colors cursor-pointer">{{ item.label[currentLang] }}</button>
             }
         </nav>
 
-        <!-- Contrôles Droite : Onglets Rôles + Langue + Thème -->
-        <div class="flex items-center gap-3">
-
-            <!-- Conteneur d'onglets de Rôles -->
+        <!-- Onglets de Rôles (gabarit unique réutilisé) -->
+        <ng-template #rolesTpl>
             <div
                 class="flex items-center bg-surface p-1 rounded-full border border-accent-muted/60 transition-colors duration-300">
                 @for (role of roles; track role) {
                 <button (click)="selectRole(role)" [class.bg-accent]="roleService.activeRole() === role"
                     [class.text-white]="roleService.activeRole() === role"
                     [class.text-gray-400]="roleService.activeRole() !== role"
-                    class="px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer hover:text-white">
+                    class="px-3 xl:px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer hover:text-white whitespace-nowrap">
                     {{ roleLabel(role) }}
                 </button>
                 }
+            </div>
+        </ng-template>
+
+        <!-- Rôles centrés : de 768px à 1023px -->
+        <div class="hidden md:flex lg:hidden">
+            <ng-container *ngTemplateOutlet="rolesTpl" />
+        </div>
+
+        <!-- Contrôles Droite : Rôles (≥ 1280px) + Langue + Thème + Burger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+
+            <!-- Rôles à droite : dès 1024px -->
+            <div class="hidden lg:flex">
+                <ng-container *ngTemplateOutlet="rolesTpl" />
             </div>
 
             <!-- Switcher Langue avec Menu Déroulant -->
@@ -89,7 +101,60 @@
                 }
             </button>
 
+            <!-- Bouton menu (mobile / tablette) -->
+            <button (click)="toggleMobileMenu($event)" [attr.aria-expanded]="isMobileMenuOpen()"
+                aria-label="Menu"
+                class="xl:hidden flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-accent-muted/60 hover:border-accent text-white transition-colors duration-300 cursor-pointer">
+                <span class="relative block w-4 h-3" aria-hidden="true">
+                    <span class="absolute left-0 w-full h-0.5 rounded bg-current transition-all duration-300 ease-out"
+                        [class.top-0]="!isMobileMenuOpen()" [class.top-1/2]="isMobileMenuOpen()"
+                        [class.-translate-y-1/2]="isMobileMenuOpen()" [class.rotate-45]="isMobileMenuOpen()"></span>
+                    <span class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-0.5 rounded bg-current transition-all duration-300 ease-out"
+                        [class.opacity-0]="isMobileMenuOpen()" [class.scale-x-0]="isMobileMenuOpen()"></span>
+                    <span class="absolute left-0 w-full h-0.5 rounded bg-current transition-all duration-300 ease-out"
+                        [class.bottom-0]="!isMobileMenuOpen()" [class.bottom-1/2]="isMobileMenuOpen()"
+                        [class.translate-y-1/2]="isMobileMenuOpen()" [class.-rotate-45]="isMobileMenuOpen()"></span>
+                </span>
+            </button>
+
         </div>
 
+    </div>
+
+    <!-- Panneau mobile / tablette : rôles + navigation (ouverture animée) -->
+    <div class="xl:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none"
+        [class.grid-rows-[1fr]]="isMobileMenuOpen()" [class.grid-rows-[0fr]]="!isMobileMenuOpen()"
+        [class.opacity-100]="isMobileMenuOpen()" [class.opacity-0]="!isMobileMenuOpen()"
+        [attr.aria-hidden]="!isMobileMenuOpen()" [attr.inert]="isMobileMenuOpen() ? null : ''"
+        (click)="$event.stopPropagation()">
+        <div class="overflow-hidden min-h-0">
+            <div class="max-w-7xl mx-auto mt-3 pt-3 border-t border-white/5 flex flex-col gap-3">
+
+                <div class="md:hidden flex items-center self-start max-w-full overflow-x-auto bg-surface p-1 rounded-full border border-accent-muted/60 transition-all duration-300 ease-out motion-reduce:transition-none"
+                    [class.translate-y-0]="isMobileMenuOpen()" [class.opacity-100]="isMobileMenuOpen()"
+                    [class.-translate-y-2]="!isMobileMenuOpen()" [class.opacity-0]="!isMobileMenuOpen()"
+                    [style.transition-delay.ms]="isMobileMenuOpen() ? 60 : 0">
+                    @for (role of roles; track role) {
+                    <button (click)="selectRole(role)" [class.bg-accent]="roleService.activeRole() === role"
+                        [class.text-white]="roleService.activeRole() === role"
+                        [class.text-gray-400]="roleService.activeRole() !== role"
+                        class="px-3 sm:px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 cursor-pointer hover:text-white whitespace-nowrap">
+                        {{ roleLabel(role) }}
+                    </button>
+                    }
+                </div>
+
+                <nav class="flex flex-col text-sm font-medium text-gray-300">
+                    @for (item of navItems; track item.id; let i = $index) {
+                    <button (click)="scrollTo(item.id); isMobileMenuOpen.set(false)"
+                        class="text-left py-2.5 hover:text-white hover:translate-x-1 transition-all duration-300 ease-out motion-reduce:transition-none cursor-pointer"
+                        [class.translate-y-0]="isMobileMenuOpen()" [class.opacity-100]="isMobileMenuOpen()"
+                        [class.-translate-y-2]="!isMobileMenuOpen()" [class.opacity-0]="!isMobileMenuOpen()"
+                        [style.transition-delay.ms]="isMobileMenuOpen() ? 100 + i * 45 : 0">{{ item.label[currentLang]
+                        }}</button>
+                    }
+                </nav>
+            </div>
+        </div>
     </div>
 </header>
