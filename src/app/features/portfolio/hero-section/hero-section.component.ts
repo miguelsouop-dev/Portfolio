@@ -4,7 +4,6 @@ import {
   inject,
   ElementRef,
   ViewChild,
-  effect,
   AfterViewInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
@@ -43,26 +42,45 @@ export class HeroSectionComponent implements AfterViewInit {
 
   currentVideoUrl = computed(() => this.heroVideos[this.roleService.activeRole()]);
 
-  constructor() {
-    effect(() => {
-      this.currentVideoUrl();
-      setTimeout(() => this.playVideo(), 50);
+  ngAfterViewInit(): void {
+    this.playVideo();
+    this.prefetchOtherVideos();
+  }
+
+  /**
+   * Lance (ou relance) la lecture. Appelée quand le navigateur signale que la
+   * vidéo est prête (événement canplay) : on évite ainsi d'appeler play() avant
+   * le chargement, ce qui provoquait des AbortError.
+   */
+  playVideo(): void {
+    const video = this.bgVideoElement?.nativeElement;
+    if (!video) return;
+    video.muted = true; // Obligatoire pour l'autoplay
+    // `play()` peut renvoyer `undefined` (ex: jsdom en tests).
+    video.play()?.catch((error: DOMException) => {
+      // AbortError = lecture interrompue par un changement de source : sans gravité.
+      if (error?.name !== 'AbortError') {
+        console.warn('Lecture vidéo impossible :', error);
+      }
     });
   }
 
-  ngAfterViewInit(): void {
-    this.playVideo();
-  }
-
-  private playVideo(): void {
-    const video = this.bgVideoElement?.nativeElement;
-    if (video) {
-      video.muted = true; // Obligatoire pour l'autoplay
-      // `play()` peut renvoyer `undefined` (ex: jsdom en tests) — on ne chaîne donc pas sans garde.
-      video.play()?.catch((error) => {
-        console.warn('Autoplay bloqué ou erreur de lecture vidéo :', error);
-      });
-    }
+  /**
+   * Précharge en arrière-plan les vidéos des autres casquettes, une fois la page
+   * au repos, pour que le changement de rôle soit instantané (fichiers mis en cache).
+   */
+  private prefetchOtherVideos(): void {
+    const warm = () => {
+      for (const url of Object.values(this.heroVideos)) {
+        if (url !== this.currentVideoUrl()) {
+          fetch(url).catch(() => undefined);
+        }
+      }
+    };
+    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+      .requestIdleCallback;
+    if (idle) idle(warm);
+    else setTimeout(warm, 2000);
   }
 
   scrollTo(sectionId: string): void {
