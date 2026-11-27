@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RoleService } from '../../../core/services/role.service';
@@ -7,7 +8,7 @@ import { ABOUT_BY_ROLE, ABOUT_HINT } from '../../../data/about.data';
 @Component({
   selector: 'app-about-section',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RevealDirective],
   templateUrl: './about-section.component.html',
   styleUrl: './about-section.component.css',
 })

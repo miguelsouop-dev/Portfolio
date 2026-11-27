@@ -460,3 +460,34 @@ body.theme-light .modal-panel a[class*="border-white"]:hover {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-color);
 }
+
+/* ==========================================================================
+   ANIMATIONS D'APPARITION AU SCROLL (directive appReveal)
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-up { transform: translateY(48px); }
+.reveal-left { transform: translateX(-64px); }
+.reveal-right { transform: translateX(64px); }
+.reveal-zoom { transform: scale(0.92); }
+.reveal-fade { transform: none; }
+
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Respect des préférences d'accessibilité : pas d'animation */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

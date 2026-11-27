@@ -1,7 +1,7 @@
 <section id="skills" class="py-24 px-8 md:px-16 lg:px-24 bg-canvas relative">
   <div class="max-w-7xl mx-auto">
     <!-- En-tête de section -->
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
+    <div appReveal class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-12">
       <h2
         class="text-3xl md:text-4xl font-extrabold uppercase tracking-tight text-accent transition-colors duration-300">
         {{ skillsContent().title }}
@@ -13,7 +13,7 @@
 
     <!-- Catégories de compétences -->
     @for (category of skillCategories(); track category.title.en; let last = $last) {
-    <div class="pb-8 mb-8 border-white/5" [class.border-b]="!last">
+    <div appReveal class="pb-8 mb-8 border-white/5" [class.border-b]="!last">
       <h3 class="text-base font-semibold mb-4 text-white/90">
         {{ category.title[langService.currentLang()] }}
       </h3>

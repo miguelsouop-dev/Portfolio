@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RoleService } from '../../../core/services/role.service';
@@ -14,7 +15,7 @@ import { ProjectDetailModalComponent } from '../../../shared/components/project-
 @Component({
   selector: 'app-projects-section',
   standalone: true,
-  imports: [CommonModule, ProjectDetailModalComponent],
+  imports: [CommonModule, ProjectDetailModalComponent, RevealDirective],
   templateUrl: './projects-section.component.html',
   styleUrl: './projects-section.component.css',
 })

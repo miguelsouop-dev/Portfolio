@@ -1,7 +1,7 @@
 <section id="projects" class="py-12 pb-24 px-8 md:px-16 lg:px-24 bg-canvas relative">
   <div class="max-w-7xl mx-auto">
     <!-- En-tête : titre + sous-titre -->
-    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
+    <div appReveal class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
       <h2
         class="text-3xl md:text-4xl font-extrabold tracking-tight text-accent uppercase transition-colors duration-300">
         {{ text().badge }}
@@ -10,7 +10,7 @@
     </div>
 
     <!-- Filtres dynamiques selon le rôle actif -->
-    <div class="flex flex-wrap gap-3 mb-12">
+    <div appReveal [revealDelay]="120" class="flex flex-wrap gap-3 mb-12">
       @for (filter of filters(); track filter) {
       <button type="button" (click)="selectFilter(filter)" [class.bg-accent]="activeFilter() === filter"
         [class.text-white]="activeFilter() === filter" [class.font-semibold]="activeFilter() === filter"
@@ -25,9 +25,10 @@
     <!-- Grille de projets (2 colonnes) -->
     @if (filteredProjects().length > 0) {
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-      @for (project of filteredProjects(); track project.id) {
+      @for (project of filteredProjects(); track project.id; let i = $index) {
+      <div appReveal [revealDelay]="(i % 2) * 150">
       <article
-        class="project-card group bg-surface border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col cursor-pointer"
+        class="project-card h-full group bg-surface border border-white/5 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col cursor-pointer"
         (click)="openProject(project)">
         <!-- Image + overlay -->
         <div class="relative aspect-16/10 overflow-hidden">
@@ -79,6 +80,7 @@
           }
         </div>
       </article>
+      </div>
       }
     </div>
     } @else {

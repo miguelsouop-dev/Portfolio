@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RoleService } from '../../../core/services/role.service';
@@ -7,7 +8,7 @@ import { CONTACT_INFO, CONTACT_SECTION_TEXT, CONTACT_SUBTITLE } from '../../../d
 @Component({
   selector: 'app-contact-section',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, RevealDirective],
   templateUrl: './contact-section.component.html',
   styleUrl: './contact-section.component.css',
 })

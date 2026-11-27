@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { Component, computed, inject } from '@angular/core';
 import { RoleService } from '../../../core/services/role.service';
 import { LanguageService } from '../../../core/services/language.service';
@@ -7,7 +8,7 @@ import { ExperienceItem } from '../../../core/models/experience.model';
 @Component({
   selector: 'app-experience-section',
   standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './experience-section.component.html',
   styleUrl: './experience-section.component.css',
 })

@@ -1,3 +1,4 @@
+import { RevealDirective } from '../../../shared/directives/reveal.directive';
 import { Component, computed, inject, signal, isDevMode } from '@angular/core';
 import { RoleService } from '../../../core/services/role.service';
 import { LanguageService } from '../../../core/services/language.service';
@@ -18,7 +19,7 @@ interface SkillCategoryViewModel extends Omit<SkillCategory, 'skills'> {
 @Component({
   selector: 'app-skills-section',
   standalone: true,
-  imports: [],
+  imports: [RevealDirective],
   templateUrl: './skills-section.component.html',
   styleUrl: './skills-section.component.css',
 })
